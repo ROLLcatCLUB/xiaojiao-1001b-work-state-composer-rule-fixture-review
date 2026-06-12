@@ -1,0 +1,71 @@
+{
+  "stage_code": "1001B_WORK_STATE_MANAGER_AND_COMPOSER_RULE_FIXTURE",
+  "final_status_target": "XIAOJIAO_WORK_STATE_MANAGER_AND_COMPOSER_RULE_FIXTURE_PASS",
+  "items": [
+    {
+      "id": "source_gate_1001A_acceptance",
+      "label": "1001A acceptance decision exists",
+      "pass": true
+    },
+    {
+      "id": "fixture_exists",
+      "label": "rule fixture exists",
+      "pass": true
+    },
+    {
+      "id": "open_workbench_zero_token",
+      "label": "open workbench produces today view with 0 token",
+      "pass": true
+    },
+    {
+      "id": "confirm_draft_zero_token",
+      "label": "confirm draft updates state with 0 token",
+      "pass": true
+    },
+    {
+      "id": "ask_today_work_zero_token",
+      "label": "today query resolves without model call",
+      "pass": true
+    },
+    {
+      "id": "pending_draft_structured_suggestion",
+      "label": "pending draft emits structured suggestion",
+      "pass": true
+    },
+    {
+      "id": "composer_outputs_present",
+      "label": "Composer outputs present for all scenarios",
+      "pass": true
+    },
+    {
+      "id": "no_teacher_internal_terms",
+      "label": "teacher-facing labels avoid internal terms",
+      "pass": true
+    },
+    {
+      "id": "no_provider_model_call",
+      "label": "no provider/model call",
+      "pass": true
+    },
+    {
+      "id": "no_runtime_or_real_ui",
+      "label": "no runtime or real UI",
+      "pass": true
+    },
+    {
+      "id": "no_database_memory_feishu",
+      "label": "no database, memory, or Feishu writes",
+      "pass": true
+    },
+    {
+      "id": "no_1000F_or_1001C_entry",
+      "label": "1000F and 1001C not entered",
+      "pass": true
+    },
+    {
+      "id": "manifest_zip_alignment",
+      "label": "manifest and ZIP alignment",
+      "pass": true
+    }
+  ]
+}

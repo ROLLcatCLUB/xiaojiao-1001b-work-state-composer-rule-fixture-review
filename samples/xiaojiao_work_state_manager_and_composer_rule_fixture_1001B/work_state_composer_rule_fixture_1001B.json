@@ -1,0 +1,336 @@
+{
+  "fixture_id": "work_state_composer_rule_fixture_1001B",
+  "stage_code": "1001B_WORK_STATE_MANAGER_AND_COMPOSER_RULE_FIXTURE",
+  "fixture_type": "static_rule_fixture_only",
+  "teacher_profile": {
+    "teacher_id": "fixture_teacher_art_primary_001",
+    "display_name": "王老师",
+    "role": "primary_art_teacher",
+    "grades": [
+      "四年级"
+    ],
+    "subjects": [
+      "美术"
+    ],
+    "preference_profile_mode": "readonly_candidate_only"
+  },
+  "temporal_state": {
+    "date": "2026-06-13",
+    "semester_week": 4,
+    "weekday": "Saturday",
+    "today_has_lessons": true
+  },
+  "initial_work_state": {
+    "state_id": "ws_1001B_initial",
+    "focus_state": {
+      "current_work_object": "lesson_G4_A2_L003",
+      "current_surface": "today"
+    },
+    "work_objects": [
+      {
+        "id": "lesson_G4_A2_L003",
+        "type": "lesson",
+        "teacher_label": "四年级第2课",
+        "session": "第1课时",
+        "draft_status": "pending_confirmation",
+        "handout_status": "not_started",
+        "priority": "high"
+      },
+      {
+        "id": "weekly_plan_W04",
+        "type": "weekly_plan",
+        "teacher_label": "本周安排",
+        "status": "available",
+        "priority": "medium"
+      },
+      {
+        "id": "teaching_work_plan_2026_spring",
+        "type": "teaching_work_plan",
+        "teacher_label": "教学工作计划",
+        "status": "confirmed",
+        "priority": "reference"
+      }
+    ],
+    "gaps": [
+      {
+        "id": "gap_catalog_progress_review",
+        "work_object": "teaching_work_plan_2026_spring",
+        "severity": "low",
+        "teacher_label": "教材目录还需要补齐，进度安排先标记待复核。"
+      }
+    ],
+    "pending_suggestions": [
+      {
+        "id": "sugg_confirm_lesson_G4_A2_L003",
+        "type": "structured_suggestion",
+        "attach_to": "lesson_G4_A2_L003",
+        "teacher_text": "四年级第2课还在草稿状态，要现在确认吗？",
+        "actions": [
+          "现在确认",
+          "稍后处理"
+        ],
+        "model_call_required": false,
+        "provider_called": false,
+        "llm_escalation": false,
+        "token_cost": 0
+      }
+    ],
+    "work_log": []
+  },
+  "rules": [
+    {
+      "id": "rule_open_workbench_today",
+      "input_event": "open_workbench",
+      "intent": "view_today",
+      "effect": "select_today_surface_and_current_lesson",
+      "model_call_required": false,
+      "provider_called": false,
+      "llm_escalation": false,
+      "token_cost": 0
+    },
+    {
+      "id": "rule_confirm_current_draft",
+      "input_event": "confirm_draft",
+      "intent": "confirm_current",
+      "effect": "set_draft_status_confirmed_and_append_work_log",
+      "model_call_required": false,
+      "provider_called": false,
+      "llm_escalation": false,
+      "token_cost": 0
+    },
+    {
+      "id": "rule_text_today_work",
+      "teacher_text": "今天要做什么",
+      "intent": "view_today",
+      "effect": "compose_today_sequence",
+      "model_call_required": false,
+      "provider_called": false,
+      "llm_escalation": false,
+      "token_cost": 0
+    },
+    {
+      "id": "rule_pending_draft_structured_suggestion",
+      "condition": "lesson.draft_status == pending_confirmation",
+      "effect": "emit_structured_suggestion_attached_to_lesson",
+      "model_call_required": false,
+      "provider_called": false,
+      "llm_escalation": false,
+      "token_cost": 0
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "open_workbench",
+      "input": {
+        "event": "open_workbench"
+      },
+      "intent_result": {
+        "intent": "view_today",
+        "source": "deterministic_rule",
+        "confidence": 1.0,
+        "model_call_required": false,
+        "provider_called": false,
+        "llm_escalation": false,
+        "token_cost": 0
+      },
+      "state_delta": {
+        "focus_state.current_surface": "today",
+        "focus_state.current_work_object": "lesson_G4_A2_L003"
+      },
+      "composer_output": {
+        "layout": "today_sequence",
+        "primary": "today_work_items",
+        "current_work_object": "lesson_G4_A2_L003",
+        "visible_labels": [
+          "今天",
+          "今天要处理的课",
+          "四年级第2课",
+          "这节课的设计",
+          "本周安排"
+        ],
+        "supporting": [
+          "week_strip",
+          "plan_summary"
+        ],
+        "hidden": [
+          "audit_trace",
+          "raw_state"
+        ],
+        "agent_notes": [
+          {
+            "id": "note_confirm_lesson_G4_A2_L003",
+            "source": "structured_suggestion",
+            "attach_to": "lesson_G4_A2_L003",
+            "teacher_text": "四年级第2课还在草稿状态，要现在确认吗？",
+            "actions": [
+              "现在确认",
+              "稍后处理"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "confirm_draft",
+      "input": {
+        "event": "confirm_draft",
+        "work_object": "lesson_G4_A2_L003"
+      },
+      "intent_result": {
+        "intent": "confirm_current",
+        "source": "deterministic_rule",
+        "confidence": 1.0,
+        "model_call_required": false,
+        "provider_called": false,
+        "llm_escalation": false,
+        "token_cost": 0
+      },
+      "state_delta": {
+        "work_objects.lesson_G4_A2_L003.draft_status": "confirmed",
+        "work_log_append": {
+          "event": "draft_confirmed",
+          "work_object": "lesson_G4_A2_L003",
+          "source": "teacher_confirmation"
+        }
+      },
+      "composer_output": {
+        "layout": "today_sequence",
+        "primary": "today_work_items",
+        "current_work_object": "lesson_G4_A2_L003",
+        "visible_labels": [
+          "今天",
+          "四年级第2课",
+          "已确认",
+          "下一步"
+        ],
+        "supporting": [
+          "week_strip",
+          "next_preparation"
+        ],
+        "hidden": [
+          "audit_trace",
+          "raw_state"
+        ],
+        "agent_notes": []
+      }
+    },
+    {
+      "id": "ask_today_work",
+      "input": {
+        "teacher_text": "今天要做什么"
+      },
+      "intent_result": {
+        "intent": "view_today",
+        "source": "rule_text_match",
+        "confidence": 0.99,
+        "model_call_required": false,
+        "provider_called": false,
+        "llm_escalation": false,
+        "token_cost": 0
+      },
+      "state_delta": {
+        "focus_state.current_surface": "today"
+      },
+      "composer_output": {
+        "layout": "today_sequence",
+        "primary": "today_work_items",
+        "current_work_object": "lesson_G4_A2_L003",
+        "visible_labels": [
+          "今天",
+          "今天要处理的课",
+          "四年级第2课",
+          "本周安排"
+        ],
+        "supporting": [
+          "week_strip",
+          "plan_summary"
+        ],
+        "hidden": [
+          "audit_trace",
+          "raw_state"
+        ],
+        "agent_notes": [
+          {
+            "id": "note_today_pending_draft",
+            "source": "structured_suggestion",
+            "attach_to": "lesson_G4_A2_L003",
+            "teacher_text": "四年级第2课还在草稿状态，要现在确认吗？",
+            "actions": [
+              "现在确认",
+              "稍后处理"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pending_draft_suggestion",
+      "input": {
+        "state_condition": "lesson_G4_A2_L003.draft_status == pending_confirmation"
+      },
+      "intent_result": {
+        "intent": "inspect_gap",
+        "source": "state_rule",
+        "confidence": 1.0,
+        "model_call_required": false,
+        "provider_called": false,
+        "llm_escalation": false,
+        "token_cost": 0
+      },
+      "state_delta": {
+        "pending_suggestions.ensure": "sugg_confirm_lesson_G4_A2_L003"
+      },
+      "composer_output": {
+        "layout": "today_sequence",
+        "primary": "today_work_items",
+        "current_work_object": "lesson_G4_A2_L003",
+        "visible_labels": [
+          "今天",
+          "四年级第2课",
+          "这节课的设计"
+        ],
+        "supporting": [
+          "week_strip"
+        ],
+        "hidden": [
+          "audit_trace",
+          "raw_state"
+        ],
+        "agent_notes": [
+          {
+            "id": "note_confirm_lesson_G4_A2_L003",
+            "source": "structured_suggestion",
+            "attach_to": "lesson_G4_A2_L003",
+            "teacher_text": "四年级第2课还在草稿状态，要现在确认吗？",
+            "actions": [
+              "现在确认",
+              "稍后处理"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "deferred_boundaries": [
+    {
+      "id": "generate_handout",
+      "reason": "requires LLM in a later model-candidate stage",
+      "executed_in_1001B": false
+    }
+  ],
+  "boundary_flags": {
+    "real_ui_implemented": false,
+    "real_frontend_modified": false,
+    "runtime_connected": false,
+    "provider_model_called": false,
+    "database_written": false,
+    "memory_written": false,
+    "feishu_written": false,
+    "formal_export_created": false,
+    "classroom_student_runtime_connected": false,
+    "old_sealed_stage_modified": false,
+    "full_repo_blind_rename_performed": false,
+    "entered_1000F": false,
+    "entered_1001C": false
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "stage_code": "1001A_XIAOJIAO_STATE_DRIVEN_INTELLIGENCE_ENGINE_CONTRACT",
+  "review_date": "2026-06-13",
+  "review_decision": "ACCEPT_WITH_PACKAGE_STRUCTURE_CAVEAT",
+  "final_status": "XIAOJIAO_STATE_DRIVEN_INTELLIGENCE_ENGINE_CONTRACT_PASS",
+  "next_stage": "1001B_WORK_STATE_MANAGER_AND_COMPOSER_RULE_FIXTURE_PENDING_REVIEW",
+  "accepted": [
+    "three_layer_intelligence_cost_model_valid",
+    "work_state_backend_core_asset_principle_valid",
+    "intent_parser_defined",
+    "work_state_manager_defined",
+    "work_view_composer_defined",
+    "suggestion_engine_defined",
+    "generation_pipeline_defined",
+    "preference_learner_defined",
+    "observation_metrics_defined",
+    "llm_direct_frontend_control_forbidden",
+    "full_chat_history_context_forbidden",
+    "full_work_state_prompt_forbidden",
+    "preference_learning_candidate_only",
+    "1000F_deferred"
+  ],
+  "boundary_confirmed": {
+    "real_ui_implemented": false,
+    "real_frontend_modified": false,
+    "runtime_connected": false,
+    "provider_model_called": false,
+    "database_written": false,
+    "memory_written": false,
+    "feishu_written": false,
+    "formal_export_created": false,
+    "classroom_student_runtime_connected": false,
+    "entered_1000F": false,
+    "entered_1001B": false
+  },
+  "package_structure_caveat": {
+    "single_zip_is_package_itself_not_full_review_tree": true,
+    "standalone_unzip_missing_nested_zip_expected_by_validator": "docs/audit_packages/xiaojiao_state_driven_intelligence_engine_contract_1001A.zip",
+    "validator_passes_after_copying_top_level_zip_to_expected_nested_path": true,
+    "github_review_repo_should_include_nested_zip_under_docs_audit_packages": true,
+    "content_acceptance_blocked_by_caveat": false
+  },
+  "interpretation": "1001A is accepted as an intelligence-engine contract boundary, not as an implementation of Work State Manager, Composer rules, Suggestion Engine, or a real low-cost inference system."
+}

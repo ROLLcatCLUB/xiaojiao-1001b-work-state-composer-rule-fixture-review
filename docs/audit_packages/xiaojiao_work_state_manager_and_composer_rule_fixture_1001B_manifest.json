@@ -1,0 +1,122 @@
+{
+    "package_name":  "xiaojiao_work_state_manager_and_composer_rule_fixture_1001B",
+    "package_code":  "1001_XIAOJIAO_STATE_DRIVEN_INTELLIGENCE_ENGINE_PACKAGE",
+    "stage_code":  "1001B_WORK_STATE_MANAGER_AND_COMPOSER_RULE_FIXTURE",
+    "final_status":  "XIAOJIAO_WORK_STATE_MANAGER_AND_COMPOSER_RULE_FIXTURE_PASS",
+    "generated_at":  "2026-06-13T00:00:00+08:00",
+    "zip_path":  "docs/audit_packages/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B.zip",
+    "zip_sha256":  "EXTERNAL_RECOMPUTATION_REQUIRED",
+    "zip_entry_count":  12,
+    "package_structure_note":  "This ZIP is the package itself. A complete GitHub review tree should include this ZIP under docs/audit_packages/ for validator replay.",
+    "manifest_minus_zip":  [
+
+                           ],
+    "zip_minus_manifest":  [
+
+                           ],
+    "zip_entries":  [
+                        "docs/foundation/xiaojiao_state_driven_intelligence_engine_contract_1001A.md",
+                        "docs/foundation/xiaojiao_state_driven_intelligence_engine_contract_1001A.json",
+                        "docs/audit/xiaojiao_state_driven_intelligence_engine_contract_1001A_review_decision.md",
+                        "docs/audit/xiaojiao_state_driven_intelligence_engine_contract_1001A_review_decision.json",
+                        "docs/foundation/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B.md",
+                        "docs/foundation/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B.json",
+                        "samples/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B/work_state_composer_rule_fixture_1001B.json",
+                        "docs/audit/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B_report.md",
+                        "docs/audit/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B_result.json",
+                        "docs/audit/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B_checklist.json",
+                        "docs/audit_packages/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B_manifest.json",
+                        "scripts/validate_xiaojiao_work_state_manager_and_composer_rule_fixture_1001B.py"
+                    ],
+    "entries":  [
+                    {
+                        "path":  "docs/foundation/xiaojiao_state_driven_intelligence_engine_contract_1001A.md",
+                        "size":  10846,
+                        "sha256":  "52DE648DAE551B2F094D8ABA5AB7C62C4F54DD4B4D16C1F7A9CA13561FEDE603"
+                    },
+                    {
+                        "path":  "docs/foundation/xiaojiao_state_driven_intelligence_engine_contract_1001A.json",
+                        "size":  10457,
+                        "sha256":  "69ACF908B8EB69E78BD81C2A426B07A4A2365DFFE8EC2E1F1308519B697A7E6E"
+                    },
+                    {
+                        "path":  "docs/audit/xiaojiao_state_driven_intelligence_engine_contract_1001A_review_decision.md",
+                        "size":  1845,
+                        "sha256":  "D8F3432D8F9582000FFAF53A20786A6CF2F84390AA3298FE6AC64C2C7EA085E2"
+                    },
+                    {
+                        "path":  "docs/audit/xiaojiao_state_driven_intelligence_engine_contract_1001A_review_decision.json",
+                        "size":  1952,
+                        "sha256":  "95DD775696A9D1F988175A4CE3BAE2C7A0F705ABD517E1ADE193EE0D5F41813C"
+                    },
+                    {
+                        "path":  "docs/foundation/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B.md",
+                        "size":  5320,
+                        "sha256":  "210692D96BD740783B5596F36BEEF331AA58C32E794A8FA000E27DBC09C94C66"
+                    },
+                    {
+                        "path":  "docs/foundation/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B.json",
+                        "size":  2596,
+                        "sha256":  "28E0769BC06EF063C6B3A9805A011917FF41DB281EE5B1362945E3D806CD5289"
+                    },
+                    {
+                        "path":  "samples/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B/work_state_composer_rule_fixture_1001B.json",
+                        "size":  9362,
+                        "sha256":  "FA1ECEE5E98F015753CE5CCFD04E2EC0C52D97E41E3DC943FA17C5DAF2BD38DE"
+                    },
+                    {
+                        "path":  "docs/audit/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B_report.md",
+                        "size":  1718,
+                        "sha256":  "EE60223CDEAEC2611711C1DED0001980A3512FA03556732E1E6BCF6A38534E75"
+                    },
+                    {
+                        "path":  "docs/audit/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B_result.json",
+                        "size":  1747,
+                        "sha256":  "318816EA3E32B7114638D75A4D05AFE559AB25818B12D696C5B889BC592E4D5F"
+                    },
+                    {
+                        "path":  "docs/audit/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B_checklist.json",
+                        "size":  1796,
+                        "sha256":  "7F75D49D3AF2F045F8E222D760ADFE7CB43162345F8F794EC91370DBDD6A8F48"
+                    },
+                    {
+                        "path":  "docs/audit_packages/xiaojiao_work_state_manager_and_composer_rule_fixture_1001B_manifest.json",
+                        "size":  null,
+                        "sha256":  "SELF_REFERENTIAL",
+                        "sha256_policy":  "manifest self hash is intentionally not materialized because the manifest contains its own metadata"
+                    },
+                    {
+                        "path":  "scripts/validate_xiaojiao_work_state_manager_and_composer_rule_fixture_1001B.py",
+                        "size":  9822,
+                        "sha256":  "D745C229F60EFBFADE115951FFC78350D7DBC1F13F88D24F9BE46441E77EFF52"
+                    }
+                ],
+    "boundary":  {
+                     "runtime_change_allowed":  false,
+                     "ui_implementation_allowed":  false,
+                     "real_frontend_modification_allowed":  false,
+                     "provider_model_call_allowed":  false,
+                     "database_write_allowed":  false,
+                     "memory_write_allowed":  false,
+                     "feishu_write_allowed":  false,
+                     "formal_export_allowed":  false,
+                     "classroom_student_runtime_allowed":  false,
+                     "enter_1000F_allowed":  false,
+                     "enter_1001C_allowed":  false,
+                     "old_sealed_stage_modification_allowed":  false,
+                     "full_repo_blind_rename_allowed":  false,
+                     "real_ui_implemented":  false,
+                     "real_frontend_modified":  false,
+                     "runtime_connected":  false,
+                     "provider_model_called":  false,
+                     "database_written":  false,
+                     "memory_written":  false,
+                     "feishu_written":  false,
+                     "formal_export_created":  false,
+                     "classroom_student_runtime_connected":  false,
+                     "old_sealed_stage_modified":  false,
+                     "full_repo_blind_rename_performed":  false,
+                     "entered_1000F":  false,
+                     "entered_1001C":  false
+                 }
+}
